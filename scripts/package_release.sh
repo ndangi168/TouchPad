@@ -35,13 +35,6 @@ fi
 cp -R "$APP_PATH" "$DIST_DIR/TouchPad.app"
 codesign --force --deep --sign - "$DIST_DIR/TouchPad.app"
 
-echo "==> Packaging ZIP archives"
-(
-  cd "$DIST_DIR"
-  ditto -c -k --sequesterRsrc --keepParent "TouchPad.app" "TouchPad-macOS.zip"
-  cp "TouchPad-macOS.zip" "TouchPad-v${VERSION_VALUE}-macOS.zip"
-)
-
 echo "==> Creating DMG image"
 DMG_STAGING="$DIST_DIR/dmg-root"
 mkdir -p "$DMG_STAGING"
@@ -51,15 +44,13 @@ hdiutil create \
   -volname "TouchPad ${VERSION_VALUE}" \
   -srcfolder "$DMG_STAGING" \
   -ov -format UDZO \
-  "$DIST_DIR/TouchPad-v${VERSION_VALUE}-macOS.dmg"
-cp "$DIST_DIR/TouchPad-v${VERSION_VALUE}-macOS.dmg" "$DIST_DIR/TouchPad-macOS.dmg"
+  "$DIST_DIR/TouchPad-macOS.dmg"
 rm -rf "$DMG_STAGING"
 
-echo "==> Checksums"
+echo "==> Checksum"
 (
   cd "$DIST_DIR"
-  shasum -a 256 TouchPad-*.zip TouchPad-*.dmg > SHA256SUMS.txt
-  cat SHA256SUMS.txt
+  shasum -a 256 TouchPad-macOS.dmg
 )
 
 echo "==> Done! Artifacts written to $DIST_DIR"

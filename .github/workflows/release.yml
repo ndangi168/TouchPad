@@ -52,7 +52,7 @@ jobs:
             -derivedDataPath DerivedData \
             test
 
-      - name: Package universal Release ZIP & DMG
+      - name: Package universal Release DMG
         run: ./scripts/package_release.sh "${{ steps.ver.outputs.version }}"
 
       - name: Publish GitHub Release
@@ -62,8 +62,4 @@ jobs:
           name: "TouchPad ${{ steps.ver.outputs.tag }}"
           generate_release_notes: true
           files: |
-            dist/TouchPad-macOS.zip
             dist/TouchPad-macOS.dmg
-            dist/TouchPad-v${{ steps.ver.outputs.version }}-macOS.zip
-            dist/TouchPad-v${{ steps.ver.outputs.version }}-macOS.dmg
-            dist/SHA256SUMS.txt

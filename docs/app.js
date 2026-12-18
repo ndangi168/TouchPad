@@ -85,13 +85,11 @@
     });
   });
 
-  // GitHub Releases & Download Wiring
+  // GitHub Releases & DMG Download Wiring
   const { owner, repo, configured } = resolveRepo();
   const repoUrl = configured ? `https://github.com/${owner}/${repo}` : "#releases";
-  const latestZipUrl = configured ? `${repoUrl}/releases/latest/download/TouchPad-macOS.zip` : "#releases";
   const latestDmgUrl = configured ? `${repoUrl}/releases/latest/download/TouchPad-macOS.dmg` : "#releases";
 
-  const heroZip = document.getElementById("hero-download-zip");
   const heroDmg = document.getElementById("hero-download-dmg");
   const navDownload = document.getElementById("nav-download-btn");
   const heroGitHub = document.getElementById("hero-github-link");
@@ -101,9 +99,8 @@
   const releasesList = document.getElementById("releases-list");
 
   if (configured) {
-    heroZip.href = latestZipUrl;
     heroDmg.href = latestDmgUrl;
-    navDownload.href = latestZipUrl;
+    navDownload.href = latestDmgUrl;
     heroGitHub.href = repoUrl;
     footerGitHub.href = repoUrl;
     loadGitHubReleases(owner, repo);
@@ -120,16 +117,12 @@
       const latestTag = latest.tag_name || `v${cfg.fallbackVersion || "1.0.0"}`;
       versionPill.textContent = `Latest Version · ${latestTag} · macOS 14+`;
 
-      const zipAsset = (latest.assets || []).find((a) => a.name.endsWith(".zip"));
       const dmgAsset = (latest.assets || []).find((a) => a.name.endsWith(".dmg"));
-      if (zipAsset) {
-        heroZip.href = zipAsset.browser_download_url;
-        navDownload.href = zipAsset.browser_download_url;
-        const sizeMB = (zipAsset.size / (1024 * 1024)).toFixed(1);
-        downloadMeta.textContent = `${zipAsset.name} (${sizeMB} MB)`;
-      }
       if (dmgAsset) {
         heroDmg.href = dmgAsset.browser_download_url;
+        navDownload.href = dmgAsset.browser_download_url;
+        const sizeMB = (dmgAsset.size / (1024 * 1024)).toFixed(1);
+        downloadMeta.textContent = `${dmgAsset.name} (${sizeMB} MB · Universal macOS)`;
       }
 
       releasesList.innerHTML = releases
@@ -140,11 +133,11 @@
             day: "numeric"
           }) : "";
           const badge = idx === 0 ? `<span class="tag tag-accent">Latest</span>` : "";
-          const assetLinks = (rel.assets || [])
-            .filter((a) => a.name.endsWith(".zip") || a.name.endsWith(".dmg"))
+          const dmgLinks = (rel.assets || [])
+            .filter((a) => a.name.endsWith(".dmg"))
             .map((a) => {
               const mb = (a.size / (1024 * 1024)).toFixed(1);
-              return `<a class="btn btn-secondary btn-sm" href="${a.browser_download_url}">Download ${a.name} (${mb} MB)</a>`;
+              return `<a class="btn btn-primary btn-sm" href="${a.browser_download_url}">Download ${a.name} (${mb} MB)</a>`;
             })
             .join("");
           const notes = (rel.body || "Release notes available on GitHub.").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -156,7 +149,7 @@
               </div>
               <p class="release-notes">${notes}</p>
               <div class="release-downloads">
-                ${assetLinks || `<a class="btn btn-secondary btn-sm" href="${rel.html_url}" target="_blank" rel="noopener">View Release on GitHub</a>`}
+                ${dmgLinks || `<a class="btn btn-secondary btn-sm" href="${rel.html_url}" target="_blank" rel="noopener">View Release on GitHub</a>`}
               </div>
             </article>
           `;

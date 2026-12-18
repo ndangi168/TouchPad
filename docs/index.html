@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TouchPad — Edge Sliders &amp; Corner Shortcuts for Mac</title>
-  <meta name="description" content="Turn your MacBook trackpad edges into smooth sliders and corners into double-tap shortcuts — with Force Touch haptics, native MacBook HUD, and zero accidental triggers." />
+  <meta name="description" content="Download TouchPad.dmg for macOS. Turn your MacBook trackpad edges into smooth sliders and corners into double-tap shortcuts with Force Touch haptics and native MacBook HUD." />
   <link rel="icon" type="image/png" href="assets/app-icon.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -16,13 +16,13 @@
         <span>TouchPad</span>
       </a>
       <nav class="nav-links">
-        <a href="#features">Features</a>
         <a href="#touchpad-demo">Touchpad Map</a>
+        <a href="#visual-showcase">Visual Features</a>
         <a href="#behavior">Smart Rules</a>
-        <a href="#releases">Versions &amp; Updates</a>
-        <a href="#install">Install</a>
+        <a href="#install">Install &amp; Permissions</a>
+        <a href="#releases">Versions</a>
       </nav>
-      <a id="nav-download-btn" class="btn btn-primary btn-sm" href="#releases">Download</a>
+      <a id="nav-download-btn" class="btn btn-primary btn-sm" href="https://github.com/ndangi168/TouchPad/releases/latest/download/TouchPad-macOS.dmg">Download .dmg</a>
     </div>
   </header>
 
@@ -38,19 +38,16 @@
         </p>
 
         <div class="hero-actions">
-          <a id="hero-download-zip" class="btn btn-primary btn-lg" href="#releases">
-            <span>Download Latest for macOS</span>
-            <span class="btn-sub" id="hero-download-meta">TouchPad-macOS.zip</span>
+          <a id="hero-download-dmg" class="btn btn-primary btn-lg" href="https://github.com/ndangi168/TouchPad/releases/latest/download/TouchPad-macOS.dmg">
+            <span>Download TouchPad.dmg</span>
+            <span class="btn-sub" id="hero-download-meta">TouchPad-macOS.dmg · Universal macOS</span>
           </a>
-          <a id="hero-download-dmg" class="btn btn-secondary btn-lg" href="#releases">
-            Download .dmg
-          </a>
-          <a id="hero-github-link" class="btn btn-ghost btn-lg" href="#releases" target="_blank" rel="noopener">
+          <a id="hero-github-link" class="btn btn-secondary btn-lg" href="https://github.com/ndangi168/TouchPad" target="_blank" rel="noopener">
             View on GitHub ↗
           </a>
         </div>
         <p class="hero-note">
-          Native SwiftUI &amp; AppKit · Universal Apple Silicon &amp; Intel · Free &amp; Open Source
+          Pure Apple SwiftUI &amp; AppKit · Universal Apple Silicon &amp; Intel · Free &amp; Open Source
         </p>
       </div>
     </section>
@@ -59,14 +56,14 @@
       <div class="container">
         <div class="section-header">
           <h2>Interactive Touchpad Map</h2>
-          <p>Click any complete edge or double-tap corner to preview what it controls. Every zone is customizable in the app.</p>
+          <p>Click any complete edge or double-tap corner to preview what it controls. Resize edge &amp; corner zones live inside the app.</p>
         </div>
 
         <div class="demo-grid">
           <div class="trackpad-shell" role="region" aria-label="Interactive Touchpad Preview">
             <div class="trackpad-center">
               <div class="center-title">Normal Pointer, Scroll &amp; Clicks</div>
-              <div class="center-sub">Everything outside edge slides &amp; corner double-taps stays 100% standard macOS.</div>
+              <div class="center-sub">Everything outside edge slides &amp; corner double-taps behaves like standard macOS.</div>
             </div>
 
             <button class="tp-edge tp-edge-top" data-zone="top">
@@ -119,44 +116,115 @@
       </div>
     </section>
 
-    <section id="features" class="section section-alt">
+    <section id="visual-showcase" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <h2>Built like a first-party Mac utility</h2>
-          <p>Zero bloat, pure Apple UI frameworks, hardware-level multitouch precision.</p>
+          <h2>Visual Feature Showcase</h2>
+          <p>Native MacBook on-screen HUDs, responsive sliders, Force Touch haptics, and effortless Apple UI controls.</p>
         </div>
 
-        <div class="features-grid">
-          <article class="card">
-            <div class="card-icon">☀︎</div>
-            <h3>Screen &amp; Keyboard Brightness</h3>
-            <p>Smoothly adjust display brightness and backlit keyboard brightness with the authentic MacBook on-screen HUD.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">🔊</div>
-            <h3>Volume &amp; Instant Mute</h3>
-            <p>Glide an edge for fine volume control or double-tap a corner to mute/unmute system audio instantly.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">♫</div>
-            <h3>Proportional Track Scrubbing</h3>
-            <p>Scrub forward or backward through playing media proportionally to slide speed, or switch to Next/Previous track mode.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">⧉</div>
+        <div class="visual-grid">
+          <div class="visual-card">
+            <div class="visual-preview hud-preview-row">
+              <div class="mac-hud-box">
+                <div class="hud-glyph">☀︎</div>
+                <div class="hud-chiclets">
+                  <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+                  <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+                  <span class="on"></span><span class="on"></span><span class="on"></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="mac-hud-box">
+                <div class="hud-glyph">🔊</div>
+                <div class="hud-chiclets">
+                  <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+                  <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+                  <span class="on"></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+            <h3>Native MacBook HUD (Show / Hide)</h3>
+            <p>Displays the authentic macOS Brightness, Keyboard Brightness, Volume, and Mute HUD—or toggle it off anytime.</p>
+          </div>
+
+          <div class="visual-card">
+            <div class="visual-preview">
+              <div class="track-pill">
+                <div class="track-pill-top">
+                  <span class="track-icon">♫</span>
+                  <div>
+                    <div class="track-title">Now Playing Track</div>
+                    <div class="track-time">1:24 / 3:42</div>
+                  </div>
+                </div>
+                <div class="track-bar"><span class="track-fill"></span></div>
+              </div>
+            </div>
+            <h3>Proportional Track Slider</h3>
+            <p>Slide along an edge to scrub forward and backward proportionally to your slide speed, or switch to Next/Prev Track mode.</p>
+          </div>
+
+          <div class="visual-card">
+            <div class="visual-preview">
+              <div class="app-switcher-pill">
+                <div class="app-tile">🧭</div>
+                <div class="app-tile is-active">💻</div>
+                <div class="app-tile">🎵</div>
+                <div class="app-tile">📝</div>
+              </div>
+            </div>
             <h3>Fast MRU App Switcher</h3>
-            <p>Slide along an edge to cycle open apps in most-recently-used order with a native translucent switcher bar, then lift to switch.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">⌘</div>
-            <h3>Screenshot &amp; Custom Shortcuts</h3>
-            <p>Trigger interactive screenshots, Play/Pause, Mission Control, Lock Screen, or record any custom keyboard shortcut.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">✦</div>
-            <h3>Force Touch Haptics &amp; Custom Sizes</h3>
-            <p>Toggle Force Touch haptic feedback with Small, Medium, or High feel, adjust edge/corner sizes live, and tune sensitivity.</p>
-          </article>
+            <p>Slide to zip through open apps in most-recently-used order inside a native translucent bar, then lift your finger to switch.</p>
+          </div>
+
+          <div class="visual-card">
+            <div class="visual-preview">
+              <div class="ui-mock">
+                <div class="ui-row">
+                  <span>TouchPad Shortcuts</span>
+                  <span class="apple-switch on"></span>
+                </div>
+                <div class="ui-row">
+                  <span>Haptic Feel</span>
+                  <span class="seg-control"><span>Small</span><span class="active">Medium</span><span>High</span></span>
+                </div>
+                <div class="ui-row">
+                  <span>Edge Size</span>
+                  <span class="apple-slider"><span></span></span>
+                </div>
+              </div>
+            </div>
+            <h3>Apple-Native Controls &amp; Haptics</h3>
+            <p>Native macOS switch to enable/disable, Small/Medium/High Force Touch haptics, live Edge &amp; Corner sizing, and custom sensitivity.</p>
+          </div>
+
+          <div class="visual-card">
+            <div class="visual-preview">
+              <div class="corner-chips">
+                <div class="chip"><strong>⌘⇧4</strong><span>Screenshot</span></div>
+                <div class="chip"><strong>⏯</strong><span>Play / Pause</span></div>
+                <div class="chip"><strong>🔇</strong><span>Mute</span></div>
+                <div class="chip"><strong>⌘ + Key</strong><span>Custom</span></div>
+              </div>
+            </div>
+            <h3>Double-Tap Corners</h3>
+            <p>Double-tap any corner for Screenshot, Play/Pause, Mute, Mission Control, Show Desktop, Lock Screen, or your own recorded shortcut.</p>
+          </div>
+
+          <div class="visual-card">
+            <div class="visual-preview">
+              <div class="guard-pills">
+                <span class="guard-pill">✋ Palm Ignored</span>
+                <span class="guard-pill">⌨️ 0.4s Typing Guard</span>
+                <span class="guard-pill">⌘⇧⌥⌃ Modifier Guard</span>
+                <span class="guard-pill">✌️ 2-Finger Scroll Safe</span>
+              </div>
+            </div>
+            <h3>Zero Accidental Triggers</h3>
+            <p>Resting palms, held modifier keys, and accidental touches while typing are ignored automatically—keeping normal trackpad control untouched.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -164,8 +232,8 @@
     <section id="behavior" class="section">
       <div class="container">
         <div class="section-header">
-          <h2>Never gets in the way of normal typing or clicking</h2>
-          <p>Every gesture is isolated by a deterministic state machine so standard trackpad usage stays natural.</p>
+          <h2>Smart Gesture Rules</h2>
+          <p>Normal clicking, dragging, scrolling, and typing always behave exactly as expected on macOS.</p>
         </div>
 
         <div class="rules-table-wrap">
@@ -211,11 +279,38 @@
       </div>
     </section>
 
-    <section id="releases" class="section section-alt">
+    <section id="install" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Install `.dmg` &amp; Grant Permission Access</h2>
+          <p>Ready in under a minute on macOS 14 Sonoma, macOS 15 Sequoia, and newer.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Download &amp; Drag to Applications</h3>
+            <p>Download <strong>TouchPad-macOS.dmg</strong>, double-click it to open the disk image, and drag <strong>TouchPad.app</strong> into your <strong>Applications</strong> folder.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Open TouchPad</h3>
+            <p>Launch <strong>TouchPad</strong> from Applications. If macOS asks on first launch for an open-source build, right-click <strong>TouchPad.app → Open</strong> and click <strong>Open</strong>.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Grant Permissions</h3>
+            <p>Click <strong>Grant Access</strong> inside TouchPad to turn on <strong>Accessibility</strong> (for slide cursor lock, typing guard &amp; shortcuts) and allow <strong>Automation</strong> when prompted for Media/App switching.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="releases" class="section">
       <div class="container">
         <div class="section-header">
           <h2>Versions &amp; Updates</h2>
-          <p>Download the latest release or browse version history directly from GitHub Releases.</p>
+          <p>Download the latest <code>.dmg</code> installer or view past releases on GitHub.</p>
         </div>
 
         <div id="releases-list" class="releases-list">
@@ -225,39 +320,15 @@
                 <span class="tag tag-accent">Latest</span>
                 <strong class="release-title">TouchPad v1.0.0</strong>
               </div>
-              <span class="release-date">Initial Release</span>
+              <span class="release-date">Release</span>
             </div>
             <p class="release-notes">
               Complete 4-edge sliders, 4 double-tap corners, Force Touch haptics (Small/Medium/High), native MacBook HUD,
               smart palm/modifier/0.4s typing rejection, and interactive SwiftUI touchpad visual.
             </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="install" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Quick Install on macOS</h2>
-          <p>Works on macOS 14 Sonoma, macOS 15 Sequoia, and newer (Apple Silicon &amp; Intel).</p>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num">1</div>
-            <h3>Download &amp; Move to Applications</h3>
-            <p>Download the latest <code>TouchPad-macOS.zip</code> or <code>.dmg</code> above and drag <strong>TouchPad.app</strong> into your <strong>Applications</strong> folder.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">2</div>
-            <h3>Open the App</h3>
-            <p>Because open-source builds are ad-hoc signed, if macOS asks on first launch, right-click <strong>TouchPad.app → Open</strong> (or allow it in Privacy &amp; Security).</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">3</div>
-            <h3>Grant Accessibility Access</h3>
-            <p>Click <strong>Grant Access</strong> inside TouchPad so it can pause cursor movement during slides and enforce the 0.4 s typing cooldown.</p>
+            <div class="release-downloads">
+              <a class="btn btn-primary btn-sm" href="https://github.com/ndangi168/TouchPad/releases/latest/download/TouchPad-macOS.dmg">Download TouchPad-macOS.dmg</a>
+            </div>
           </div>
         </div>
       </div>
@@ -267,7 +338,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span>TouchPad for macOS · Built with SwiftUI &amp; AppKit</span>
-      <a id="footer-github-link" href="#releases" target="_blank" rel="noopener">GitHub Repository</a>
+      <a id="footer-github-link" href="https://github.com/ndangi168/TouchPad" target="_blank" rel="noopener">GitHub Repository</a>
     </div>
   </footer>
 

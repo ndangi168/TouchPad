@@ -2,6 +2,13 @@
 
 All notable changes to **TouchPad** are documented in this file.
 
+## [1.0.1] - 2026-12-18
+
+### Changed
+- Distributed as a single universal `.dmg` installer (`TouchPad-macOS.dmg`).
+- Improved proportional Track Slider seeking (`kMRSeekToPlaybackPosition`), coalesced low-latency hardware writes, and stricter typing protection.
+- Updated website with visual feature showcases and direct `.dmg` download.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added

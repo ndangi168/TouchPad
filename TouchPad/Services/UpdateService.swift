@@ -61,7 +61,7 @@ final class UpdateService: ObservableObject {
             let decoded = try JSONDecoder().decode(GitHubReleasePayload.self, from: data)
             let remoteVersion = decoded.tagName.trimmingCharacters(in: CharacterSet(charactersIn: "vV"))
             let htmlURL = URL(string: decoded.htmlURL) ?? URL(string: "https://github.com/\(githubRepoSlug)/releases")!
-            let zipAsset = decoded.assets.first { $0.name.hasSuffix(".zip") || $0.name.hasSuffix(".dmg") }
+            let zipAsset = decoded.assets.first { $0.name.hasSuffix(".dmg") } ?? decoded.assets.first { $0.name.hasSuffix(".zip") }
             let downloadURL = zipAsset.flatMap { URL(string: $0.browserDownloadURL) }
 
             if Self.isVersion(remoteVersion, newerThan: currentVersion) {
