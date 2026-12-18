@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TouchPad — Edge Sliders &amp; Corner Shortcuts for Mac</title>
+  <meta name="description" content="Turn your MacBook trackpad edges into smooth sliders and corners into double-tap shortcuts — with Force Touch haptics, native MacBook HUD, and zero accidental triggers." />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav-bar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/app-icon.png" alt="TouchPad icon" class="brand-icon" />
+        <span>TouchPad</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#touchpad-demo">Touchpad Map</a>
+        <a href="#behavior">Smart Rules</a>
+        <a href="#releases">Versions &amp; Updates</a>
+        <a href="#install">Install</a>
+      </nav>
+      <a id="nav-download-btn" class="btn btn-primary btn-sm" href="#releases">Download</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <img src="assets/app-icon.png" alt="TouchPad App Icon" class="hero-icon" />
+        <div class="version-pill" id="latest-version-pill">Latest Version · v1.0.0 · macOS 14+</div>
+        <h1>Your MacBook trackpad edges, unlocked.</h1>
+        <p class="hero-subtitle">
+          Slide along any of the four complete edges for brightness, volume, track scrubbing, or app switching.
+          Double-tap any corner for Play/Pause, Mute, Screenshot, or your own custom shortcut.
+        </p>
+
+        <div class="hero-actions">
+          <a id="hero-download-zip" class="btn btn-primary btn-lg" href="#releases">
+            <span>Download Latest for macOS</span>
+            <span class="btn-sub" id="hero-download-meta">TouchPad-macOS.zip</span>
+          </a>
+          <a id="hero-download-dmg" class="btn btn-secondary btn-lg" href="#releases">
+            Download .dmg
+          </a>
+          <a id="hero-github-link" class="btn btn-ghost btn-lg" href="#releases" target="_blank" rel="noopener">
+            View on GitHub ↗
+          </a>
+        </div>
+        <p class="hero-note">
+          Native SwiftUI &amp; AppKit · Universal Apple Silicon &amp; Intel · Free &amp; Open Source
+        </p>
+      </div>
+    </section>
+
+    <section id="touchpad-demo" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Interactive Touchpad Map</h2>
+          <p>Click any complete edge or double-tap corner to preview what it controls. Every zone is customizable in the app.</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="trackpad-shell" role="region" aria-label="Interactive Touchpad Preview">
+            <div class="trackpad-center">
+              <div class="center-title">Normal Pointer, Scroll &amp; Clicks</div>
+              <div class="center-sub">Everything outside edge slides &amp; corner double-taps stays 100% standard macOS.</div>
+            </div>
+
+            <button class="tp-edge tp-edge-top" data-zone="top">
+              <span>♫ Track Slider</span>
+            </button>
+            <button class="tp-edge tp-edge-bottom" data-zone="bottom">
+              <span>⧉ App Switcher</span>
+            </button>
+            <button class="tp-edge tp-edge-left is-selected" data-zone="left">
+              <span>☀︎</span>
+              <span>Brightness</span>
+            </button>
+            <button class="tp-edge tp-edge-right" data-zone="right">
+              <span>🔊</span>
+              <span>Volume</span>
+            </button>
+
+            <button class="tp-corner tp-corner-tl" data-zone="tl">
+              <span class="corner-badge">2×</span>
+              <span>Screenshot</span>
+            </button>
+            <button class="tp-corner tp-corner-tr" data-zone="tr">
+              <span class="corner-badge">2×</span>
+              <span>Play/Pause</span>
+            </button>
+            <button class="tp-corner tp-corner-bl" data-zone="bl">
+              <span class="corner-badge">2×</span>
+              <span>Mute</span>
+            </button>
+            <button class="tp-corner tp-corner-br" data-zone="br">
+              <span class="corner-badge">2×</span>
+              <span>Shortcut</span>
+            </button>
+          </div>
+
+          <div class="inspector-card" id="zone-inspector">
+            <div class="inspector-kicker" id="insp-kicker">Left Edge · Complete Vertical Slider</div>
+            <h3 id="insp-title">Screen Brightness</h3>
+            <p id="insp-desc">
+              Slide smoothly up or down anywhere along the full left edge to adjust your MacBook display brightness.
+              Changes start relative to your current level—never jumping on touchdown.
+            </p>
+            <div class="inspector-meta" id="insp-meta">
+              <span class="tag">Shows MacBook HUD</span>
+              <span class="tag">Haptic Detents</span>
+              <span class="tag">Customizable Sensitivity</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built like a first-party Mac utility</h2>
+          <p>Zero bloat, pure Apple UI frameworks, hardware-level multitouch precision.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-icon">☀︎</div>
+            <h3>Screen &amp; Keyboard Brightness</h3>
+            <p>Smoothly adjust display brightness and backlit keyboard brightness with the authentic MacBook on-screen HUD.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🔊</div>
+            <h3>Volume &amp; Instant Mute</h3>
+            <p>Glide an edge for fine volume control or double-tap a corner to mute/unmute system audio instantly.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">♫</div>
+            <h3>Proportional Track Scrubbing</h3>
+            <p>Scrub forward or backward through playing media proportionally to slide speed, or switch to Next/Previous track mode.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">⧉</div>
+            <h3>Fast MRU App Switcher</h3>
+            <p>Slide along an edge to cycle open apps in most-recently-used order with a native translucent switcher bar, then lift to switch.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">⌘</div>
+            <h3>Screenshot &amp; Custom Shortcuts</h3>
+            <p>Trigger interactive screenshots, Play/Pause, Mission Control, Lock Screen, or record any custom keyboard shortcut.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">✦</div>
+            <h3>Force Touch Haptics &amp; Custom Sizes</h3>
+            <p>Toggle Force Touch haptic feedback with Small, Medium, or High feel, adjust edge/corner sizes live, and tune sensitivity.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="behavior" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Never gets in the way of normal typing or clicking</h2>
+          <p>Every gesture is isolated by a deterministic state machine so standard trackpad usage stays natural.</p>
+        </div>
+
+        <div class="rules-table-wrap">
+          <table class="rules-table">
+            <thead>
+              <tr>
+                <th>Touchpad Interaction</th>
+                <th>Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tap or click in an edge or corner</td>
+                <td><span class="badge">Normal click</span></td>
+              </tr>
+              <tr>
+                <td>Press and drag in the region</td>
+                <td><span class="badge">Normal drag</span></td>
+              </tr>
+              <tr>
+                <td>Land in edge and move sideways toward center</td>
+                <td><span class="badge">Normal cursor move</span></td>
+              </tr>
+              <tr>
+                <td>Land in center and move into an edge</td>
+                <td><span class="badge">Normal cursor move</span></td>
+              </tr>
+              <tr>
+                <td>Two-finger scroll, even inside a region</td>
+                <td><span class="badge">Normal scroll</span></td>
+              </tr>
+              <tr>
+                <td>Palm resting, ⌘ / ⇧ / ⌥ / ⌃ held, or within 0.4 s of typing</td>
+                <td><span class="badge badge-muted">Ignored</span></td>
+              </tr>
+              <tr>
+                <td>Once a slide begins</td>
+                <td><span class="badge badge-accent">Follows that finger until lift</span> — even if it drifts out or another finger lands, with zero value jump</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="releases" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Versions &amp; Updates</h2>
+          <p>Download the latest release or browse version history directly from GitHub Releases.</p>
+        </div>
+
+        <div id="releases-list" class="releases-list">
+          <div class="release-card">
+            <div class="release-top">
+              <div>
+                <span class="tag tag-accent">Latest</span>
+                <strong class="release-title">TouchPad v1.0.0</strong>
+              </div>
+              <span class="release-date">Initial Release</span>
+            </div>
+            <p class="release-notes">
+              Complete 4-edge sliders, 4 double-tap corners, Force Touch haptics (Small/Medium/High), native MacBook HUD,
+              smart palm/modifier/0.4s typing rejection, and interactive SwiftUI touchpad visual.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Quick Install on macOS</h2>
+          <p>Works on macOS 14 Sonoma, macOS 15 Sequoia, and newer (Apple Silicon &amp; Intel).</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Download &amp; Move to Applications</h3>
+            <p>Download the latest <code>TouchPad-macOS.zip</code> or <code>.dmg</code> above and drag <strong>TouchPad.app</strong> into your <strong>Applications</strong> folder.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Open the App</h3>
+            <p>Because open-source builds are ad-hoc signed, if macOS asks on first launch, right-click <strong>TouchPad.app → Open</strong> (or allow it in Privacy &amp; Security).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Grant Accessibility Access</h3>
+            <p>Click <strong>Grant Access</strong> inside TouchPad so it can pause cursor movement during slides and enforce the 0.4 s typing cooldown.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>TouchPad for macOS · Built with SwiftUI &amp; AppKit</span>
+      <a id="footer-github-link" href="#releases" target="_blank" rel="noopener">GitHub Repository</a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
