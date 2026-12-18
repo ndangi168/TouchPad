@@ -1,68 +1,93 @@
 # TouchPad for macOS
 
-Turn your MacBook Force Touch trackpad edges into smooth sliders and corners into double-tap shortcuts—built purely with native Apple frameworks (**SwiftUI**, **AppKit**, **CoreAudio**, **Carbon**, **MultitouchSupport**, **DisplayServices**, and **OSD**).
+**Turn your MacBook trackpad edges into smooth sliders and corners into double-tap shortcuts.**
+
+TouchPad is a native macOS utility built exclusively with Apple frameworks (**SwiftUI**, **AppKit**, **CoreAudio**, **Carbon**, **MultitouchSupport**, **DisplayServices**, and **OSD**) with an interactive live trackpad visualizer, Force Touch haptic feedback, and authentic MacBook on-screen HUDs.
+
+🌐 **Website**: https://ndangi168.github.io/TouchPad/  
+⬇️ **Download Latest Release**: [TouchPad-macOS.zip](https://github.com/ndangi168/TouchPad/releases/latest/download/TouchPad-macOS.zip) · [TouchPad-macOS.dmg](https://github.com/ndangi168/TouchPad/releases/latest/download/TouchPad-macOS.dmg)
+
+---
 
 ## Features
 
-- **Four Complete Edge Sliders**: Screen Brightness, Keyboard Brightness, System Volume, Proportional Track Slider (Scrub Timeline or Next/Prev Track), and MRU App Switcher.
-- **Four Double-Tap-Only Corners**: Play/Pause, Mute Audio, Screenshot (Selection, Clipboard, Full Screen, Toolbar), Custom Keyboard Shortcut Recorder, Mission Control, Show Desktop, and Lock Screen.
-- **Force Touch Haptics**: Toggleable haptic feedback with **Small**, **Medium**, and **High** intensities.
-- **Native MacBook HUD**: Show or hide the native MacBook on-screen HUD (`OSDManager` + translucent `.hudWindow` panels for App Switcher and Track Scrubbing).
-- **Smart Gesture Isolation**:
-  - Tap/click or press-and-drag in any region behaves normally.
-  - Landing in an edge and moving sideways, or landing in the center and moving into an edge, moves the cursor normally.
-  - Two-finger scrolling works anywhere.
-  - Palms, modifier keys (`⌘`, `⇧`, `⌥`, `⌃`), and touches within `0.4 s` of typing are ignored.
-  - Once a slide begins, it follows that finger until lift—even if it drifts out or another finger lands—with zero value jump.
+### 4 Complete Edge Sliders
+Each edge spans the full side (`0% – 100%`) of your trackpad and adjusts smoothly relative to your current system level (never jumping on touchdown):
+
+- **Screen Brightness** — Display brightness with the native MacBook HUD
+- **Keyboard Brightness** — MacBook backlit keyboard brightness with HUD
+- **System Volume** — CoreAudio main volume slider (automatically unmutes when raised above 0)
+- **Track Slider** — Scrub forward/backward through the playing track proportionally to slide speed (or switch to Next/Previous Track mode)
+- **App Switcher** — Cycle through open apps in most-recently-used order with a translucent switcher bar and activate on finger lift
+
+### 4 Double-Tap-Only Corners
+Corners trigger strictly on a clean double-tap (single taps and drags stay normal clicks):
+
+- **Play / Pause**
+- **Mute Audio**
+- **Screenshot** (Selection, Selection to Clipboard, Full Screen, or Screenshot Toolbar)
+- **Custom Keyboard Shortcut** (built-in key combo recorder for any `⌘`, `⇧`, `⌥`, `⌃` shortcut)
+- **Mission Control**, **Show Desktop**, **Lock Screen**, or **Off**
+
+### Customization & Native Controls
+- **Interactive Touchpad Visual**: Click any edge or corner on the live trackpad diagram to assign its feature, and see real-time finger contact points on the surface.
+- **Top Enable / Disable Switch**: Large native Apple toggle switch to turn TouchPad shortcuts on or off at any time, plus a Menu Bar quick toggle.
+- **Adjustable Sizes & Sensitivity**: Live sliders for **Edge Size** (`6%–25%`), **Corner Size** (`10%–28%`), and **Sensitivity** (`0.3×–2.5×`), plus per-edge direction inversion.
+- **Force Touch Haptics**: Toggleable tactile feedback with **Small**, **Medium**, and **High** intensity via `MTActuator`.
+- **Show / Hide MacBook HUD**: Toggle native macOS `OSDManager` chiclets and translucent `.hudWindow` overlays.
+- **Launch at Login & Built-in Updates**: Native `SMAppService` login item and **Check for Updates** via GitHub Releases.
 
 ---
 
-## Deploying to GitHub & Enabling the Website
+## Smart Gesture Rules
 
-### 1. Create a GitHub Repository & Push
+TouchPad isolates edge sliders and corner double-taps so normal trackpad usage is never disrupted:
+
+| Interaction | Behavior |
+|---|---|
+| Tap or click in an edge or corner | **Normal click** |
+| Press and drag in the region | **Normal drag** |
+| Land in an edge and move sideways toward the center | **Normal cursor move** |
+| Land in the center and move into an edge | **Normal cursor move** |
+| Two-finger scroll, even inside a region | **Normal scroll** |
+| Palm resting, `⌘` / `⇧` / `⌥` / `⌃` held, or within `0.4 s` of typing | **Ignored** |
+| Once a slide begins | **Follows that finger until lift** (even if it drifts out of the edge or another finger lands), adjusting relative to the current level with zero jump |
+
+---
+
+## Installation (macOS 14+)
+
+1. Download the latest [`TouchPad-macOS.zip`](https://github.com/ndangi168/TouchPad/releases/latest/download/TouchPad-macOS.zip) or [`TouchPad-macOS.dmg`](https://github.com/ndangi168/TouchPad/releases/latest/download/TouchPad-macOS.dmg).
+2. Move **TouchPad.app** into `/Applications`.
+3. On first launch, if macOS Gatekeeper warns about an ad-hoc signed open-source app, right-click **TouchPad.app → Open**.
+4. Click **Grant Access** in TouchPad to enable **Accessibility** in **System Settings → Privacy & Security → Accessibility** (used to pause cursor movement during active edge slides and enforce the typing cooldown).
+
+---
+
+## Building From Source
+
+Requirements: macOS 14+, Xcode 16+.
 
 ```bash
-git init
-git add .
-git commit -m "Initial TouchPad v1.0.0 release"
-git branch -M main
-git remote add origin git@github.com:ndangi168/TouchPad.git
-git push -u origin main --tags
+# Run unit tests
+xcodebuild -project TouchPad.xcodeproj -scheme TouchPad -configuration Debug -destination "platform=macOS,arch=arm64" test
+
+# Build & package universal Release (.app, .zip, .dmg)
+./scripts/package_release.sh
 ```
-
-*(Optional)* Set your GitHub repository in [`docs/config.js`](docs/config.js) and [`TouchPad/Resources/Info.plist`](TouchPad/Resources/Info.plist) (`TouchPadGitHubRepo`). Note: GitHub Pages auto-detects `<username>.github.io/<repo>` automatically, and GitHub Actions automatically stamps `TouchPadGitHubRepo` during release builds.
-
-### 2. Enable the Website (GitHub Pages)
-
-1. Go to your repository on GitHub → **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions** (the included [`.github/workflows/pages.yml`](.github/workflows/pages.yml) deploys `docs/` automatically).
-3. Your site will be live at `https://ndangi168.github.io/TouchPad/`.
 
 ---
 
-## Publishing New Versions & Updates
+## Releasing Updates
 
-TouchPad uses the [`VERSION`](VERSION) file, [`CHANGELOG.md`](CHANGELOG.md), and Git tags (`v*`) to publish downloadable `.zip` and `.dmg` builds via [`.github/workflows/release.yml`](.github/workflows/release.yml).
-
-To release a new version (e.g., `1.0.1`):
+To publish a new version (for example `1.0.1`), update [`VERSION`](VERSION) and [`CHANGELOG.md`](CHANGELOG.md), then push a `v*` tag:
 
 ```bash
 echo "1.0.1" > VERSION
-# Update CHANGELOG.md with what's new, then:
 git add VERSION CHANGELOG.md
 git commit -m "Release v1.0.1"
 git tag v1.0.1
 git push origin main --tags
 ```
 
-GitHub Actions will automatically:
-1. Run `TouchPadTests`.
-2. Build a universal (`arm64` + `x86_64`) `TouchPad.app` with version `1.0.1`.
-3. Create a GitHub Release `v1.0.1` with `TouchPad-macOS.zip`, `TouchPad-macOS.dmg`, `TouchPad-v1.0.1-macOS.zip`, `TouchPad-v1.0.1-macOS.dmg`, and `SHA256SUMS.txt`.
-4. Your website's **Download Latest** button and **Versions & Updates** section—plus the in-app **Check for Updates** button—update automatically.
-
-### Local Release Build
-
-```bash
-./scripts/package_release.sh
-```
+GitHub Actions ([`release.yml`](.github/workflows/release.yml)) automatically runs tests, builds the universal binary, and attaches `TouchPad-macOS.zip`, `TouchPad-macOS.dmg`, and checksums to the new GitHub Release.
